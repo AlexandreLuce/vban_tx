@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="660" viewBox="0 0 1060 660" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1060" height="660" rx="14" fill="#ffffff"/>
+  <style>
+    .box{fill:#f8f9fa;stroke:#495057;stroke-width:2}
+    .t{font-size:16px;font-weight:700;fill:#212529}
+    .s{font-size:12px;fill:#495057}
+    .p{font-size:12.5px;fill:#212529}
+    .n{font-size:11px;fill:#495057}
+    .w{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .r{fill:#ffffff;stroke:#212529;stroke-width:1.5}
+    .dot{stroke:#212529;stroke-width:1}
+  </style>
+
+  <!-- ===== Carte ADC ===== -->
+  <rect class="box" x="100" y="70" width="220" height="380" rx="10"/>
+  <text class="t" x="210" y="98" text-anchor="middle">Carte ADC WM8782S</text>
+  <g class="p" text-anchor="end">
+    <text x="308" y="134">24.576MHz</text>
+    <text x="308" y="174">MCLK</text>
+    <text x="308" y="214">BICK</text>
+    <text x="308" y="254">LRCK</text>
+    <text x="308" y="294">DATA</text>
+    <text x="308" y="334">DGND</text>
+    <text x="308" y="374">GND</text>
+    <text x="308" y="414">VCC</text>
+  </g>
+  <text class="n" x="112" y="266">AINL</text>
+  <text class="n" x="112" y="282">AINR</text>
+  <!-- entrée audio -->
+  <path class="w" d="M30 270 H96" stroke="#868e96"/>
+  <path d="M96 270 l-10 -6 v12 z" fill="#868e96"/>
+  <text class="s" x="22" y="256">Entrée ligne</text>
+  <text class="s" x="22" y="292">G / D</text>
+
+  <!-- ===== ESP32-S3 ===== -->
+  <rect class="box" x="470" y="70" width="260" height="470" rx="10"/>
+  <text class="t" x="600" y="98" text-anchor="middle">ESP32-S3-DevKitC-1</text>
+  <text class="s" x="600" y="116" text-anchor="middle">v1.0 · N16R8</text>
+  <g class="p">
+    <text x="482" y="134">GPIO4</text>
+    <text x="482" y="214">GPIO5</text>
+    <text x="482" y="254">GPIO6</text>
+    <text x="482" y="294">GPIO7</text>
+    <text x="482" y="334">GND</text>
+    <text x="482" y="374">GND</text>
+    <text x="482" y="414">5V</text>
+  </g>
+  <g class="p" text-anchor="end">
+    <text x="718" y="174">GPIO13</text>
+    <text x="718" y="214">GPIO11</text>
+    <text x="718" y="254">GPIO12</text>
+    <text x="718" y="294">GPIO10</text>
+    <text x="718" y="334">GPIO14</text>
+    <text x="718" y="374">GPIO9</text>
+    <text x="718" y="414">3V3</text>
+    <text x="718" y="454">GND</text>
+  </g>
+  <line x1="490" y1="470" x2="710" y2="470" stroke="#ced4da"/>
+  <text class="n" x="600" y="490" text-anchor="middle">LED RGB intégrée : GPIO48 (état)</text>
+  <text class="n" x="600" y="507" text-anchor="middle">BOOT (GPIO0) 5 s : mot de passe web par défaut</text>
+  <text class="n" x="600" y="524" text-anchor="middle">USB : alimentation et programmation</text>
+
+  <!-- ===== W5500 ===== -->
+  <rect class="box" x="860" y="110" width="160" height="370" rx="10"/>
+  <text class="t" x="940" y="140" text-anchor="middle">W5500</text>
+  <text class="n" x="940" y="156" text-anchor="middle">(facultatif)</text>
+  <g class="p">
+    <text x="872" y="174">MISO</text>
+    <text x="872" y="214">MOSI</text>
+    <text x="872" y="254">SCLK</text>
+    <text x="872" y="294">CS</text>
+    <text x="872" y="334">INT</text>
+    <text x="872" y="374">RST</text>
+    <text x="872" y="414">3V3</text>
+    <text x="872" y="454">GND</text>
+  </g>
+
+  <!-- ===== Fils ADC <-> ESP32 ===== -->
+  <!-- 24.576 MHz : vers GPIO4 et vers MCLK de la même carte -->
+  <path class="w" d="M320 130 H470" stroke="#e8590c"/>
+  <path class="w" d="M320 170 H345 V130" stroke="#e8590c"/>
+  <circle class="dot" cx="345" cy="130" r="4.5" fill="#e8590c"/>
+  <path class="w" d="M320 210 H470" stroke="#f08c00"/>
+  <path class="w" d="M320 250 H470" stroke="#2f9e44"/>
+  <path class="w" d="M320 290 H470" stroke="#1c7ed6"/>
+  <path class="w" d="M320 330 H470" stroke="#343a40"/>
+  <path class="w" d="M320 370 H470" stroke="#343a40"/>
+  <path class="w" d="M320 410 H470" stroke="#e03131"/>
+  <!-- résistances série conseillées (côté émetteur) -->
+  <g>
+    <rect class="r" x="380" y="124" width="32" height="12" rx="2"/>
+    <rect class="r" x="380" y="204" width="32" height="12" rx="2"/>
+    <rect class="r" x="380" y="244" width="32" height="12" rx="2"/>
+    <rect class="r" x="380" y="284" width="32" height="12" rx="2"/>
+  </g>
+  <text class="n" x="396" y="116" text-anchor="middle">33–100 Ω</text>
+  <!-- filtre d'alimentation : condensateurs côté carte ADC + ferrite -->
+  <path d="M340 370 V384 M330 384 H350 M330 394 H350 M340 394 V410" fill="none" stroke="#212529" stroke-width="2"/>
+  <circle class="dot" cx="340" cy="370" r="3.5" fill="#343a40"/>
+  <circle class="dot" cx="340" cy="410" r="3.5" fill="#e03131"/>
+  <rect x="396" y="403" width="34" height="14" rx="3" fill="#495057"/>
+  <text class="n" x="413" y="397" text-anchor="middle">ferrite</text>
+  <text class="n" x="328" y="434">47–100 µF + 100 nF</text>
+  <text class="n" x="328" y="470">VCC : 5V, ou 3V3 si la carte</text>
+  <text class="n" x="328" y="484">n'a pas de régulateur</text>
+
+  <!-- ===== Fils ESP32 <-> W5500 (SPI) ===== -->
+  <g class="w" stroke="#7048e8">
+    <path d="M730 170 H860"/>
+    <path d="M730 210 H860"/>
+    <path d="M730 250 H860"/>
+    <path d="M730 290 H860"/>
+    <path d="M730 330 H860"/>
+    <path d="M730 370 H860"/>
+  </g>
+  <path class="w" d="M730 410 H860" stroke="#e03131"/>
+  <path class="w" d="M730 450 H860" stroke="#343a40"/>
+
+  <!-- ===== Légende ===== -->
+  <g class="s">
+    <line x1="30" y1="584" x2="58" y2="584" stroke="#e8590c" stroke-width="3"/><text x="64" y="588">quartz 24,576 MHz</text>
+    <line x1="190" y1="584" x2="218" y2="584" stroke="#f08c00" stroke-width="3"/><text x="224" y="588">BICK</text>
+    <line x1="270" y1="584" x2="298" y2="584" stroke="#2f9e44" stroke-width="3"/><text x="304" y="588">LRCK</text>
+    <line x1="352" y1="584" x2="380" y2="584" stroke="#1c7ed6" stroke-width="3"/><text x="386" y="588">DATA</text>
+    <line x1="436" y1="584" x2="464" y2="584" stroke="#7048e8" stroke-width="3"/><text x="470" y="588">SPI Ethernet</text>
+    <line x1="568" y1="584" x2="596" y2="584" stroke="#e03131" stroke-width="3"/><text x="602" y="588">alimentation</text>
+    <line x1="696" y1="584" x2="724" y2="584" stroke="#343a40" stroke-width="3"/><text x="730" y="588">masse (DGND et GND reliées, jamais séparées)</text>
+  </g>
+  <text class="n" x="30" y="618">Résistances série et filtre VCC : facultatifs mais conseillés. Fils de moins de 10 cm, DGND le long des signaux d'horloge.</text>
+  <text class="n" x="30" y="636">Si le WM8782S est esclave, BICK et LRCK sortent de l'ESP32 : leurs résistances se placent alors côté ESP32.</text>
+</svg>
